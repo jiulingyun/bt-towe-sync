@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# 配置文件（包含敏感信息）
+config/config.json
+config/sync_info_*.json
+config/speed_*.json
+config/.sync_*.lock
+
+# 日志文件
+*.log
+
+# 备份文件
+backup/
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+
+# 临时文件
+*.tmp
+*.bak
+*.swp
+*~
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 测试文件
+test_*.py
+debug_*.py

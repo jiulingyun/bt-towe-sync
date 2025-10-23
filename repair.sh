@@ -1,0 +1,1 @@
+bash /www/server/panel/plugin/remoteback/install.sh install

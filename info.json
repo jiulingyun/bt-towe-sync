@@ -1,0 +1,9 @@
+{
+  "title": "多服务器同步备份",
+  "name": "remoteback",
+  "ps": "智能化异地服务器数据同步备份工具，支持网站、数据库、FTP、计划任务等自动同步，自动检测并配置目标服务器环境（Nginx/Apache/PHP/MySQL等），定时增量备份，确保数据安全。适用于多服务器环境的数据容灾备份和迁移场景。",
+  "versions": "2.0.2",
+  "checks": "/www/server/panel/plugin/remoteback",
+  "author": "yang",
+  "home": "https://www.jiulingyun.cn/"
+}
