@@ -57,6 +57,38 @@
 
 ---
 
+## 🖼️ 界面预览
+
+### 主界面 - 状态页面
+
+<div align="center">
+  <img src="./screenshots/status.png" alt="状态页面" width="800"/>
+  <p><i>现代化渐变紫色主题，实时显示服务状态</i></p>
+</div>
+
+### 同步配置管理
+
+<div align="center">
+  <img src="./screenshots/config-list.png" alt="配置列表" width="800"/>
+  <p><i>卡片式布局，清晰展示所有同步配置</i></p>
+</div>
+
+### 添加配置界面
+
+<div align="center">
+  <img src="./screenshots/add-config.png" alt="添加配置" width="800"/>
+  <p><i>美观的配置表单，网格布局展示同步数据</i></p>
+</div>
+
+### 日志查看
+
+<div align="center">
+  <img src="./screenshots/logs.png" alt="日志查看" width="800"/>
+  <p><i>深色主题日志查看器，图标化输出，详细的进度和统计信息</i></p>
+</div>
+
+---
+
 ## 🚀 快速开始
 
 ### 系统要求
@@ -68,23 +100,61 @@
 
 ### 安装步骤
 
-#### 方法1：宝塔插件商店安装（推荐）
-```bash
-# 在宝塔面板中搜索"多服务器同步备份"安装即可
-```
+#### 方法1：ZIP包导入（推荐）
+
+1. **下载插件包**
+   - 在本项目的 [Releases](https://gitee.com/jiulingyun_oa/tower-sync/releases) 页面下载最新版ZIP包
+   - 或点击仓库页面的"克隆/下载" → "下载ZIP"
+
+2. **导入到宝塔面板**
+   - 登录宝塔面板
+   - 进入 `软件商店` → `第三方应用`
+   - 点击 `导入插件`
+   - 选择下载的ZIP文件
+   - 等待安装完成（自动安装依赖）
+
+3. **启用插件**
+   - 在已安装的插件列表中找到"多服务器同步备份"
+   - 点击"设置"打开插件界面
+
+> **💡 提示**：ZIP包会自动运行 `install.sh` 安装依赖，无需手动操作
 
 #### 方法2：手动安装
+
 ```bash
 # 1. 克隆项目到宝塔插件目录
 cd /www/server/panel/plugin
-git clone https://gitee.com/your-username/remoteback.git
+git clone https://gitee.com/jiulingyun_oa/tower-sync.git remoteback
 
 # 2. 运行安装脚本
 cd remoteback
 bash install.sh install
 
-# 3. 重启宝塔面板
-bt restart
+# 3. 刷新宝塔面板
+# 直接刷新浏览器页面即可，无需重启面板
+```
+
+#### 方法3：自己打包
+
+如果你需要自己创建ZIP包：
+
+```bash
+# 在项目目录外层执行
+cd /www/server/panel/plugin
+zip -r remoteback.zip remoteback/ \
+  -x "remoteback/config/config.json" \
+  -x "remoteback/config/sync_*.json" \
+  -x "remoteback/backup/*" \
+  -x "remoteback/__pycache__/*" \
+  -x "remoteback/.git/*"
+
+# 确保ZIP包结构：
+# remoteback.zip
+#   └── remoteback/
+#       ├── index.html
+#       ├── info.json
+#       ├── install.sh
+#       └── ...其他文件
 ```
 
 ---
