@@ -139,23 +139,34 @@ bash install.sh install
 如果你需要自己创建ZIP包：
 
 ```bash
-# 在项目目录外层执行
-cd /www/server/panel/plugin
-zip -r remoteback.zip remoteback/ \
-  -x "remoteback/config/config.json" \
-  -x "remoteback/config/sync_*.json" \
-  -x "remoteback/backup/*" \
-  -x "remoteback/__pycache__/*" \
-  -x "remoteback/.git/*"
+# 进入项目目录
+cd /www/server/panel/plugin/remoteback
 
-# 确保ZIP包结构：
+# 打包（文件直接在ZIP根目录，无二级目录）
+zip -r ../remoteback.zip . \
+  -x "config/config.json" \
+  -x "config/sync_*.json" \
+  -x "config/.sync_*.lock" \
+  -x "backup/*" \
+  -x "__pycache__/*" \
+  -x ".git/*" \
+  -x "*.pyc"
+
+# ZIP包会生成在上级目录
+# /www/server/panel/plugin/remoteback.zip
+
+# ZIP包结构（宝塔要求，文件在根目录）：
 # remoteback.zip
-#   └── remoteback/
-#       ├── index.html
-#       ├── info.json
-#       ├── install.sh
-#       └── ...其他文件
+#   ├── index.html
+#   ├── info.json
+#   ├── install.sh
+#   ├── README.md
+#   ├── LICENSE
+#   ├── helpr.py
+#   └── ...其他文件
 ```
+
+> **⚠️ 重要**：宝塔插件要求ZIP包中的文件直接在根目录，不能有二级目录！
 
 ---
 
